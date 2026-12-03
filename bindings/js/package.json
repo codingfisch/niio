@@ -1,0 +1,22 @@
+{
+  "name": "niio",
+  "version": "0.1.0",
+  "description": "NIfTI and DICOM loading, RAS+ reorientation and NIfTI writing in WebAssembly (browser, Worker, Node)",
+  "type": "module",
+  "main": "niio.js",
+  "types": "niio.d.ts",
+  "exports": {
+    ".": { "types": "./niio.d.ts", "default": "./niio.js" },
+    "./niio.wasm": "./niio.wasm"
+  },
+  "files": ["niio.js", "niio.d.ts", "niio.wasm", "README.md", "THIRD_PARTY.md", "ZSTD-LICENSE",
+            "DCM2NIIX-LICENSE"],
+  "engines": { "node": ">=20" },
+  "sideEffects": false,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs --copy-only",
+    "test": "node test/test.mjs"
+  }
+}

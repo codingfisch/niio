@@ -1,0 +1,27 @@
+.zig-cache/
+zig-out/
+dist/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.pyc
+
+# test data assets (fetched by test/data/fetch_data.py, never committed)
+/test/data/dcm/
+/test/data/public/
+/test/data/work/
+/test/data/openneuro/
+/test/data/issues/attach/
+/test/data/issues/ext/
+*.log
+
+# generated comparison output (regenerate with test/test_external.py)
+/test/data/external_compare*.json
+.venv/
+uv.lock
+
+# links to and case lists of files attached to third-party issues: kept local
+/test/private/
+
+# local assistant instructions
+.claude/

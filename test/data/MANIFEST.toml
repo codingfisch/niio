@@ -1,0 +1,444 @@
+# Hand-curated list of test data sets. Used by fetch_data.py.
+
+[[set]]
+id = "dcm_qa"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa.git"
+dir = "dcm/dcm_qa"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_ge"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_ge.git"
+dir = "dcm/dcm_qa_ge"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_philips"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_philips.git"
+dir = "dcm/dcm_qa_philips"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_uih"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_uih.git"
+dir = "dcm/dcm_qa_uih"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_canon"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_canon.git"
+dir = "dcm/dcm_qa_canon"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_toshiba"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_toshiba.git"
+dir = "dcm/dcm_qa_toshiba"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_agfa"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_agfa.git"
+dir = "dcm/dcm_qa_agfa"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_dti"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_dti.git"
+dir = "dcm/dcm_qa_dti"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_nih"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_nih.git"
+dir = "dcm/dcm_qa_nih"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_mosaic"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_mosaic.git"
+dir = "dcm/dcm_qa_mosaic"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_xa30"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_xa30.git"
+dir = "dcm/dcm_qa_xa30"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_enh"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_enh.git"
+dir = "dcm/dcm_qa_enh"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_enh_compressed"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_enh_compressed.git"
+dir = "dcm/dcm_qa_enh_compressed"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_ts"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_ts.git"
+dir = "dcm/dcm_qa_ts"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_jpg"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_jpg.git"
+dir = "dcm/dcm_qa_jpg"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_philips_enh"
+tier = "core"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_philips_enh.git"
+dir = "dcm/dcm_qa_philips_enh"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_ct"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_ct.git"
+dir = "dcm/dcm_qa_ct"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_rgb"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_rgb.git"
+dir = "dcm/dcm_qa_rgb"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_canon_enh"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_canon_enh.git"
+dir = "dcm/dcm_qa_canon_enh"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_philips_dwi"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_philips_dwi.git"
+dir = "dcm/dcm_qa_philips_dwi"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_xa60"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_xa60.git"
+dir = "dcm/dcm_qa_xa60"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_xa30i"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_xa30i.git"
+dir = "dcm/dcm_qa_xa30i"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_polar"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_polar.git"
+dir = "dcm/dcm_qa_polar"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_trt"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_trt.git"
+dir = "dcm/dcm_qa_trt"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_12bit"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_12bit.git"
+dir = "dcm/dcm_qa_12bit"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_frag"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_frag.git"
+dir = "dcm/dcm_qa_frag"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_me"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_me.git"
+dir = "dcm/dcm_qa_me"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_fmap"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_fmap.git"
+dir = "dcm/dcm_qa_fmap"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_philips_asl"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_philips_asl.git"
+dir = "dcm/dcm_qa_philips_asl"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_philips_asl_enh"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_philips_asl_enh.git"
+dir = "dcm/dcm_qa_philips_asl_enh"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_dixon"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_dixon.git"
+dir = "dcm/dcm_qa_dixon"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_canon_61"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_canon_61.git"
+dir = "dcm/dcm_qa_canon_61"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_asl"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_asl.git"
+dir = "dcm/dcm_qa_asl"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_decubitus_ge"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_decubitus_ge.git"
+dir = "dcm/dcm_qa_decubitus_ge"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_ct_enh"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_ct_enh.git"
+dir = "dcm/dcm_qa_ct_enh"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_cs_dl"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_cs_dl.git"
+dir = "dcm/dcm_qa_cs_dl"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_decubitus"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_decubitus.git"
+dir = "dcm/dcm_qa_decubitus"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_decubitus_phil"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_decubitus_phil.git"
+dir = "dcm/dcm_qa_decubitus_phil"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_deident"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_deident.git"
+dir = "dcm/dcm_qa_deident"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_ep3d"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_ep3d.git"
+dir = "dcm/dcm_qa_ep3d"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_mrs"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_mrs.git"
+dir = "dcm/dcm_qa_mrs"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_noRF"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_noRF.git"
+dir = "dcm/dcm_qa_noRF"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_parametermap"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_parametermap.git"
+dir = "dcm/dcm_qa_parametermap"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_pdt2"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_pdt2.git"
+dir = "dcm/dcm_qa_pdt2"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_physio"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_physio.git"
+dir = "dcm/dcm_qa_physio"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_sag"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_sag.git"
+dir = "dcm/dcm_qa_sag"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_spec"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_spec.git"
+dir = "dcm/dcm_qa_spec"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_stc"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_stc.git"
+dir = "dcm/dcm_qa_stc"
+tags = ["rorden", "dcm_qa"]
+
+[[set]]
+id = "dcm_qa_table"
+tier = "extra"
+source = "git"
+url = "https://github.com/neurolabusc/dcm_qa_table.git"
+dir = "dcm/dcm_qa_table"
+tags = ["rorden", "dcm_qa"]
+
+# --- public tier (added 2026-11-11): small, diverse, download-only; check each licence before sharing anything ---
+[[set]]
+id = "pydicom-data"
+tier = "public"
+source = "git"
+url = "https://github.com/pydicom/pydicom-data.git"
+dir = "public/pydicom-data"
+license = "MIT"
+note = "DICOM: pydicom test files (many transfer syntaxes, odd VRs)"
+tags = ["pydicom", "dicom"]
+
+[[set]]
+id = "dicom-test-files"
+tier = "public"
+source = "git"
+url = "https://github.com/robyoung/dicom-test-files.git"
+dir = "public/dicom-test-files"
+license = "see repo"
+note = "DICOM: files collected from pydicom, dcm4che, GDCM, DCMTK, ... (many vendors/modalities)"
+tags = ["dicom", "mixed"]
+
+[[set]]
+id = "nibabel"
+tier = "public"
+source = "git"
+url = "https://github.com/nipy/nibabel.git"
+dir = "public/nibabel"
+license = "MIT (test data per file, see repo)"
+note = "NIfTI side: nibabel tests/data (NIfTI-1/2, CIFTI, odd dtypes/extensions, big-endian, ANALYZE, MGH, DICOM)"
+tags = ["nifti", "nibabel"]
+
+[[set]]
+id = "niimath_tests"
+tier = "public"
+source = "git"
+url = "https://github.com/rordenlab/niimath_tests.git"
+dir = "public/niimath_tests"
+license = "BSD-2-Clause"
+note = "NIfTI side: niimath test images"
+tags = ["nifti"]
+
+[[set]]
+id = "niivue-images"
+tier = "public"
+source = "git"
+url = "https://github.com/neurolabusc/niivue-images.git"
+dir = "public/niivue-images"
+license = "BSD-2-Clause"
+note = "NIfTI side: NiiVue demo images (NIfTI, gz, mz3, ...)"
+tags = ["nifti", "niivue"]

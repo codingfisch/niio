@@ -1,0 +1,62 @@
+name: wheels
+on:
+  workflow_dispatch:
+  workflow_call:  # from release.yml
+  pull_request:
+    paths: [scripts/build_wheels.py, pyproject.toml, scripts/hatch_build.py, bindings/**, src/**,
+            scripts/smoke_wheel.py, .github/workflows/wheels.yml]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python scripts/build_wheels.py
+      - run: pipx run build --sdist
+      - name: the sdist builds a wheel on its own
+        run: pip wheel --no-deps -w "$RUNNER_TEMP/fromsdist" dist/*.tar.gz
+      - run: pipx run twine check --strict dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels
+          path: dist/*
+
+  smoke:
+    name: smoke ${{ matrix.name }} py${{ matrix.python || '3.12' }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: linux-x86_64, os: ubuntu-latest}
+          - {name: linux-aarch64, os: ubuntu-24.04-arm}
+          - {name: macos-x86_64, os: macos-15-intel}
+          - {name: macos-arm64, os: macos-15}
+          - {name: windows-x86_64, os: windows-latest}
+          - {name: linux-x86_64, os: ubuntu-latest, python: '3.10'}
+          - {name: linux-x86_64, os: ubuntu-latest, python: '3.14'}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python || '3.12' }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: wheels
+          path: dist
+      - name: install the wheel in a clean venv and run the smoke test
+        shell: bash
+        run: |
+          python -m venv v
+          . v/bin/activate 2>/dev/null || . v/Scripts/activate
+          pip install numpy
+          pip install --no-index --find-links dist --only-binary niio niio --no-deps --force-reinstall
+          mkdir run && cp scripts/smoke_wheel.py run/ && cd run
+          python smoke_wheel.py

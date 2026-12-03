@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- niio in the browser: pick a NIfTI file and its middle axial slice is drawn in RAS+
+     zig build wasm && (cd bindings/js && npm run build); python -m http.server  # in the repo root, then open
+     http://localhost:8000/bindings/js/demo.html -->
+<meta charset="utf-8"><title>niio in the browser</title>
+<input type="file" id="file"> <span id="info"></span><br><canvas id="view"></canvas>
+<script type="module">
+import {init} from './niio.js';
+const niio = await init(), info = document.getElementById('info'), canvas = document.getElementById('view');
+document.getElementById('file').onchange = async (e) => {
+  const v = niio.loadNifti(new Uint8Array(await e.target.files[0].arrayBuffer()), {firstVolume: true});
+  const plan = niio.orientPlan(v.affine, v.shape), stored = v.shape;
+  const ras = niio.reorient(v.toFloat32(), v.shape, plan), [nx, ny, nz] = plan.shape;
+  v.free();  // ras is a JS copy; the volume's wasm memory can go
+  const z = nz >> 1, slice = ras.subarray(z * nx * ny, (z + 1) * nx * ny);  // x fastest, then y
+  let lo = Infinity, hi = -Infinity;
+  for (const a of slice) if (Number.isFinite(a)) { lo = Math.min(lo, a); hi = Math.max(hi, a); }
+  const img = new ImageData(nx, ny);
+  for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+    const g = 255 * (slice[x + nx * y] - lo) / (hi - lo || 1), p = 4 * (x + nx * (ny - 1 - y));  // +y (anterior) up
+    img.data.set([g, g, g, 255], p);
+  }
+  Object.assign(canvas, {width: nx, height: ny}).getContext('2d').putImageData(img, 0, 0);
+  info.textContent = `stored ${stored.join('x')}, RAS+ ${plan.shape.join('x')}, slice z=${z}, values ${lo}..${hi}`;
+};
+</script>

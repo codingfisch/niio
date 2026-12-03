@@ -1,0 +1,11 @@
+# Python packages used by the tests (Python >= 3.11; the niio package itself needs only numpy).
+# Also needed on PATH: dcm2niix, zstd, gzip, node (>= 20).
+numpy
+nibabel
+backports.zstd; python_version < "3.14"
+pydicom
+pillow
+imagecodecs
+pytest
+pytest-xdist
+playwright  # test/test_readme.py::test_browser (a playwright browser or the system Chrome)

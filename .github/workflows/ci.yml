@@ -1,0 +1,74 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  style:
+    name: zig fmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - run: zig fmt --check src build.zig scripts
+
+  unit:
+    name: zig tests (-Dcodecs=${{ matrix.codecs }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        codecs: [all, core]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - run: zig build test -Dcodecs=${{ matrix.codecs }} --summary all
+      - run: zig build wasm -Dcodecs=${{ matrix.codecs }}
+      - run: zig build -Doptimize=ReleaseFast -Dcodecs=${{ matrix.codecs }}
+
+  quick:
+    name: pytest --data (quick sets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - run: sudo apt-get update && sudo apt-get install -y dcm2niix zstd
+      - run: pip install -r test/requirements.txt
+      - uses: actions/cache@v6
+        id: data
+        with:
+          path: test/data/dcm
+          key: dcm-quick-${{ hashFiles('test/data/MANIFEST.toml') }}
+      - name: fetch the DICOM sets of the quick subset (~1.6 GB)
+        if: steps.data.outputs.cache-hit != 'true'
+        run: >-
+          python test/data/fetch_data.py test/data --tier core,extra --only
+          dcm_qa,dcm_qa_ge,dcm_qa_philips,dcm_qa_uih,dcm_qa_canon,dcm_qa_toshiba,dcm_qa_enh_compressed,dcm_qa_rgb
+      - run: python -m pytest test -n 4 --data=test/data --fail-on-skip
+      - name: "Python package: pip install . in a clean venv, smoke test the installed package"
+        run: |
+          python -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install .
+          cp scripts/smoke_wheel.py "$RUNNER_TEMP" && cd "$RUNNER_TEMP"
+          v/bin/python smoke_wheel.py "$GITHUB_WORKSPACE/test/data/dcm/dcm_qa_philips"
+      - name: "JS package (bindings/js): build, test, pack, install and run from the tarball"
+        run: |
+          zig build wasm
+          cd bindings/js
+          npm run build -- --copy-only
+          node test/test.mjs ../../test/data/work/nifti ../../test/data/dcm/dcm_qa_philips
+          npm pack --pack-destination "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm install ./niio-*.tgz
+          cp "$GITHUB_WORKSPACE/scripts/smoke_npm.mjs" .
+          node smoke_npm.mjs "$GITHUB_WORKSPACE/test/data/work/nifti/i16_rot.nii.gz"

@@ -1,0 +1,46 @@
+# `UPDATE_BASELINE=1 pytest test --data DIR [--full]` stores measured values without checking them
+
+# match: series agreeing with dcm2niix (at least), other: differing (at most, gaps: README.md "Technical details"),
+# ref: set directory with ready-made dcm2niix output
+[dicom]
+dcm_qa             = {match = 49, other = 0}
+dcm_qa_ge          = {match = 29, other = 0}
+dcm_qa_philips     = {match = 7, other = 0}
+dcm_qa_uih         = {match = 6, other = 0}
+dcm_qa_canon       = {match = 11, other = 0}
+dcm_qa_toshiba     = {match = 5, other = 0}
+dcm_qa_agfa        = {match = 2, other = 0}
+dcm_qa_dti         = {match = 5, other = 0}
+dcm_qa_nih         = {match = 8, other = 0}
+dcm_qa_mosaic      = {match = 8, other = 0}
+dcm_qa_ts          = {match = 9, other = 0}
+dcm_qa_xa30        = {match = 21, other = 0}
+dcm_qa_enh         = {match = 5, other = 2}
+dcm_qa_philips_enh = {match = 20, other = 0, ref = "Ref"}
+dcm_qa_philips_dwi = {match = 2, other = 0, ref = "Ref"}
+dcm_qa_12bit       = {match = 3, other = 0}
+
+[bvec]  # series whose bval / bvec agree (at least), none may differ
+dcm_qa_ge          = 4
+dcm_qa_philips     = 3
+dcm_qa_uih         = 4
+dcm_qa_canon       = 11
+dcm_qa_toshiba     = 5
+dcm_qa_dti         = 5
+dcm_qa_xa30        = 2
+dcm_qa_enh         = 1
+dcm_qa_philips_enh = 4
+
+# ok: fully agreeing sidecars (at least), wrong: differing values (at most). Missing fields are
+# known gaps: Agfa, NIH, Siemens multiband-interleaved slice timing
+[sidecar]
+dcm_qa             = {ok = 48, wrong = 0}
+dcm_qa_canon       = {ok = 11, wrong = 0}
+dcm_qa_toshiba     = {ok = 5, wrong = 0}
+dcm_qa_dti         = {ok = 5, wrong = 0}
+dcm_qa_philips     = {ok = 4, wrong = 0}
+dcm_qa_nih         = {ok = 4, wrong = 0}
+dcm_qa_uih         = {ok = 6, wrong = 0}
+dcm_qa_agfa        = {ok = 2, wrong = 0}
+dcm_qa_xa30        = {ok = 16, wrong = 0}
+dcm_qa_ge          = {ok = 29, wrong = 0}

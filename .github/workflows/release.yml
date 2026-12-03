@@ -1,0 +1,28 @@
+# Push a tag vX.Y.Z (equal to .version in build.zig.zon): builds and smoke-tests the wheels and the
+# sdist, then uploads them to PyPI by trusted publishing (PyPI: publisher niio / release.yml / pypi)
+name: release
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  wheels:
+    uses: ./.github/workflows/wheels.yml
+
+  publish:
+    needs: wheels
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: tag matches build.zig.zon
+        run: |
+          v=$(sed -n 's/.*\.version = "\(.*\)".*/\1/p' build.zig.zon)
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != version $v"; exit 1; }
+      - uses: actions/download-artifact@v8
+        with:
+          name: wheels
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,0 +1,52 @@
+[build-system]
+requires = ['hatchling>=1.27']
+build-backend = 'hatchling.build'
+
+[project]
+name = 'niio'
+dynamic = ['version']  # from build.zig.zon
+description = 'Fast NIfTI and DICOM loading (Zig core)'
+readme = 'README.md'
+license = 'MIT'
+authors = [{name = 'codingfisch'}]
+license-files = ['LICENSE', 'src/vendor/THIRD_PARTY.md', 'src/vendor/ZSTD-LICENSE',
+                 'src/vendor/libdeflate/COPYING', 'src/dicom/DCM2NIIX-LICENSE']
+requires-python = '>=3.10'
+dependencies = ['numpy']
+keywords = ['nifti', 'dicom', 'neuroimaging', 'mri', 'medical-imaging', 'dcm2niix']
+classifiers = [
+    'Development Status :: 3 - Alpha',
+    'Intended Audience :: Science/Research',
+    'Operating System :: MacOS',
+    'Operating System :: Microsoft :: Windows',
+    'Operating System :: POSIX :: Linux',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3 :: Only',
+    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+    'Programming Language :: Python :: 3.14',
+    'Programming Language :: Zig',
+    'Topic :: Scientific/Engineering :: Medical Science Apps.',
+    'Typing :: Typed',
+]
+
+[project.urls]
+Homepage = 'https://github.com/codingfisch/niio'
+Source = 'https://github.com/codingfisch/niio'
+Issues = 'https://github.com/codingfisch/niio/issues'
+
+[tool.hatch.version]
+path = 'build.zig.zon'
+pattern = '\.version = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.hooks.custom]  # built by scripts/hatch_build.py, loaded with ctypes
+path = 'scripts/hatch_build.py'
+
+[tool.hatch.build.targets.wheel]
+packages = ['bindings/python/niio']
+
+[tool.hatch.build.targets.sdist]
+include = ['/bindings/python', '/bindings/c', '/src', '/build.zig', '/build.zig.zon',
+           '/scripts/hatch_build.py', '/README.md', '/LICENSE']
